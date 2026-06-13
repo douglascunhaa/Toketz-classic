@@ -1,0 +1,495 @@
+:root {
+  --ink: #080b10;
+  --dark: #0c121b;
+  --dark-2: #101722;
+  --paper: #ebe6d6;
+  --line: rgba(8, 11, 16, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: Arial, Helvetica, sans-serif;
+  text-rendering: geometricPrecision;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+main {
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 720px;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.heroVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: -3;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.22), transparent 40%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.08));
+}
+
+.heroLogo {
+  position: absolute;
+  top: clamp(22px, 4vw, 44px);
+  left: clamp(22px, 7vw, 112px);
+  width: clamp(132px, 15vw, 205px);
+  height: auto;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.35));
+}
+
+
+.heroSymbol {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: clamp(118px, 19vw, 245px);
+  height: auto;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 14px 16px rgba(0, 0, 0, 0.34));
+}
+
+.scrollCue {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(26px, 5vw, 58px);
+  z-index: 2;
+  width: 54px;
+  min-height: 84px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  transform: translateX(-50%);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.scrollCue:hover,
+.scrollCue:focus-visible {
+  outline: none;
+  opacity: 0.82;
+  transform: translateX(-50%) translateY(-2px);
+}
+
+.scrollMouse {
+  position: relative;
+  width: 32px;
+  height: 52px;
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.08);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+}
+
+.scrollWheel {
+  position: absolute;
+  left: 50%;
+  top: 10px;
+  width: 4px;
+  height: 9px;
+  border-radius: 999px;
+  background: #ffffff;
+  transform: translateX(-50%);
+  animation: scrollWheelMove 1.55s ease-in-out infinite;
+}
+
+.scrollArrow {
+  width: 13px;
+  height: 13px;
+  margin-top: 9px;
+  border-right: 2px solid rgba(255, 255, 255, 0.9);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.9);
+  transform: rotate(45deg);
+  animation: scrollArrowMove 1.55s ease-in-out infinite;
+}
+
+@keyframes scrollWheelMove {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  35% {
+    opacity: 1;
+  }
+
+  70% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(18px);
+  }
+}
+
+@keyframes scrollArrowMove {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: translateY(0) rotate(45deg);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(6px) rotate(45deg);
+  }
+}
+
+.ventureStrip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  min-height: clamp(300px, 30vw, 430px);
+  background: var(--dark);
+}
+
+.ventureCard {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+  align-items: center;
+  padding: clamp(20px, 3vw, 32px) 40px 55px;
+  overflow: hidden;
+  color: white;
+  background: #0b111a;
+  isolation: isolate;
+}
+
+.ventureCardFeatured {
+  background: #686868;
+}
+
+.ventureCard p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: clamp(12px, 1.15vw, 16px);
+  line-height: 1.2;
+  text-align: center;
+}
+
+.ventureLogo {
+  width: min(260px, 72%);
+  max-height: 112px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.28));
+}
+
+.ventureLogoBrandscan {
+  width: min(300px, 78%);
+}
+
+.smallButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 126px;
+  min-height: 38px;
+  padding: 0 22px;
+  border: 2px solid rgba(255, 255, 255, 0.82);
+  border-radius: 999px;
+  color: white;
+  font-size: 14px;
+  font-weight: 800;
+  transition: transform 180ms ease, background 180ms ease, color 180ms ease;
+}
+
+.smallButton:hover {
+  transform: translateY(-2px);
+  background: white;
+  color: var(--ink);
+}
+
+.paperSection {
+  position: relative;
+  padding: clamp(48px, 7vw, 78px) 20px clamp(42px, 7vw, 72px);
+  background-color: var(--paper);
+  background-image: linear-gradient(rgba(239, 234, 216, 0.72), rgba(239, 234, 216, 0.72)), url('/assets/background_manifesto.jpg');
+  background-size: cover;
+  background-position: center top;
+}
+
+.copyBlock,
+.behind,
+.contact,
+.brandFooter {
+  width: min(520px, 100%);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.copyBlock + .copyBlock {
+  margin-top: 34px;
+}
+
+.copyBlock h1,
+.copyBlock h2,
+.behind h2,
+.contact h2 {
+  margin: 0 0 14px;
+  color: #06080c;
+  font-size: clamp(32px, 4.4vw, 44px);
+  line-height: 1.02;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+
+.copyBlock h1 {
+  font-size: clamp(34px, 4.8vw, 48px);
+}
+
+.copyBlock p,
+.bio p,
+.contact p,
+.brandFooter p {
+  margin: 0;
+  color: #11151b;
+  font-size: clamp(17px, 2vw, 22px);
+  line-height: 1.18;
+  font-weight: 500;
+}
+
+.compact {
+  width: min(560px, 100%);
+}
+
+.behind {
+  margin-top: clamp(48px, 7vw, 82px);
+}
+
+.founderImage {
+  width: clamp(128px, 18vw, 184px);
+  height: clamp(128px, 18vw, 184px);
+  margin: 8px auto 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  filter: grayscale(100%);
+}
+
+.bio {
+  display: grid;
+  gap: 24px;
+}
+
+.contact {
+  margin-top: clamp(54px, 8vw, 90px);
+}
+
+.contact p {
+  width: min(430px, 100%);
+  margin: 0 auto 22px;
+}
+
+.contactForm {
+  display: grid;
+  gap: 12px;
+  width: min(440px, 100%);
+  margin: 0 auto;
+}
+
+.contactForm input {
+  width: 100%;
+  min-height: 54px;
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.84);
+  color: var(--ink);
+  padding: 0 24px;
+  font-size: 20px;
+  outline: none;
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.05);
+}
+
+.contactForm input::placeholder {
+  color: #2a2d32;
+}
+
+.contactForm input:focus {
+  border-color: rgba(8, 11, 16, 0.56);
+  background: white;
+}
+
+.contactForm button {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 198px;
+  min-height: 58px;
+  margin-top: 44px;
+  border: 2px solid #080b10;
+  border-radius: 999px;
+  background: transparent;
+  color: #080b10;
+  font-size: 22px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform 180ms ease, background 180ms ease, color 180ms ease;
+}
+
+.contactForm button:hover {
+  transform: translateY(-2px);
+  background: #080b10;
+  color: white;
+}
+
+.brandFooter {
+  position: relative;
+  z-index: 1;
+  margin-top: 34px;
+  padding: 12px 20px 26px;
+}
+
+.brandFooter::before {
+  content: "";
+  position: absolute;
+  inset: -10px -28px -24px;
+  z-index: -1;
+  background: rgba(239, 234, 216, 0.92);
+  border-radius: 8px;
+}
+
+.brandFooter img {
+  width: clamp(168px, 23vw, 250px);
+  height: auto;
+  filter: drop-shadow(0 5px 0 rgba(255, 255, 255, 0.22));
+}
+
+.brandFooter p {
+  margin-top: 16px;
+  font-size: 15px;
+  color: rgba(8, 11, 16, 0.72);
+}
+
+.imageLoop {
+  background: #0b111a;
+  overflow: hidden;
+  padding: 0;
+}
+
+.loopTrack {
+  display: flex;
+  width: max-content;
+  transform: translate3d(-50%, 0, 0);
+  animation: loopRight 24s linear infinite;
+  will-change: transform;
+}
+
+.loopItem {
+  flex: 0 0 auto;
+  width: clamp(260px, 24vw, 420px);
+  aspect-ratio: 1.12;
+  overflow: hidden;
+  background: #101722;
+}
+
+.loopItem img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@keyframes loopRight {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (max-width: 820px) {
+  .ventureStrip {
+    grid-template-columns: 1fr;
+  }
+
+  .ventureCard {
+    min-height: 260px;
+  }
+
+  .ventureLogo {
+    width: min(230px, 68%);
+  }
+
+  .copyBlock,
+  .behind,
+  .contact,
+  .brandFooter {
+    width: min(500px, 100%);
+  }
+}
+
+@media (max-width: 520px) {
+  .hero {
+    height: 100svh;
+    min-height: 560px;
+  }
+
+  .heroLogo {
+    left: 20px;
+    top: 20px;
+  }
+
+  .paperSection {
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+
+  .copyBlock p,
+  .bio p,
+  .contact p {
+    font-size: 18px;
+  }
+
+  .contactForm input {
+    min-height: 52px;
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+}
